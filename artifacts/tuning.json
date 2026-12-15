@@ -1,0 +1,38 @@
+{
+  "tuning_month": "2026-03",
+  "horizon": 1,
+  "candidates": [
+    {
+      "objective": "poisson",
+      "num_leaves": 63,
+      "mae": 13.831659751811317,
+      "wape": 0.10257589299981691,
+      "seconds": 38.0
+    },
+    {
+      "objective": "poisson",
+      "num_leaves": 127,
+      "mae": 13.584795979320647,
+      "wape": 0.10074514583231099,
+      "seconds": 44.8
+    },
+    {
+      "objective": "l2_log",
+      "num_leaves": 63,
+      "mae": 14.163507184176517,
+      "wape": 0.10503688085849375,
+      "seconds": 29.9
+    },
+    {
+      "objective": "regression_l1",
+      "num_leaves": 63,
+      "mae": 13.86025895278147,
+      "wape": 0.10278798530336063,
+      "seconds": 43.1
+    }
+  ],
+  "selected": {
+    "objective": "poisson",
+    "num_leaves": 127
+  }
+}

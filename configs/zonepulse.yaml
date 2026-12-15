@@ -1,0 +1,51 @@
+# Single source of truth for ZonePulse: data locations, forecast horizons and the evaluation protocol.
+paths:
+  demand: data/demand_hourly/month=*/part.parquet
+  zones: data/ref/dim_zone.csv
+  geojson: data/ref/taxi_zones.geojson
+  artifacts: artifacts
+  exports: exports
+
+# Public NYC TLC trip files (used only by `python -m zonepulse ingest`).
+ingest:
+  base_url: https://d37ci6vzurychx.cloudfront.net/trip-data
+  zone_lookup_url: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
+  services:
+    yellow: {pickup: tpep_pickup_datetime, zone: PULocationID}
+    green:  {pickup: lpep_pickup_datetime, zone: PULocationID}
+    fhv:    {pickup: pickup_datetime,      zone: PUlocationID}
+    fhvhv:  {pickup: pickup_datetime,      zone: PULocationID}
+
+# Forecast the demand h hours after the forecast origin, one direct model per horizon.
+horizons: [1, 6, 24]
+
+# Rolling-origin evaluation: for every fold the model is trained on all hours before the fold month.
+# The first fold is the tuning fold (hyper-parameters are picked there only) and the calibration
+# month for the next one. Headline numbers use the remaining folds.
+evaluation:
+  tuning_month: "2026-03"
+  test_months: ["2026-04", "2026-05", "2026-06", "2026-07"]
+  interval_level: 0.8        # target coverage of the prediction interval
+  hotspot_k: 20              # top-k zones per hour for the hotspot hit-rate
+
+model:
+  n_estimators: 350
+  learning_rate: 0.08
+  num_leaves: 63
+  min_child_samples: 50
+  subsample: 0.5
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  max_bin: 127
+  objective: poisson        # picked on the tuning fold, see artifacts/tuning.json
+  n_jobs: 2
+  seed: 7
+
+personas:
+  k_range: [3, 8]
+  seed: 7
+
+anomalies:
+  window_weeks: 4            # compare a day with the same weekday 4 weeks before and after
+  low_ratio: 0.80
+  high_ratio: 1.20
