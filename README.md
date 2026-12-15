@@ -6,6 +6,8 @@ hourly demand per zone with a prediction interval for each forecast.
 
 Built by Gayam Sai Kowshik Reddy, NIT Raipur (Electronics & Communication Engineering), as a data analyst portfolio project.
 
+**Live demo: https://zonepulse-xtiq.onrender.com**
+
 ![City pulse](docs/images/city_pulse.png)
 
 ## What is in it
