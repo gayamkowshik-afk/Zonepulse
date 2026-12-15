@@ -1,0 +1,14 @@
+# Render Blueprint: one web service runs the whole app (Streamlit serves the UI and runs the Python backend).
+services:
+  - type: web
+    name: zonepulse
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements-app.txt
+    startCommand: streamlit run app/streamlit_app.py --server.port $PORT --server.address 0.0.0.0
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
